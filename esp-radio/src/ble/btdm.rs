@@ -445,7 +445,7 @@ pub(crate) fn ble_init() {
         #[cfg(coex)]
         coex_enable();
 
-        btdm_controller_enable(esp_bt_mode_t_ESP_BT_MODE_BLE);
+        btdm_controller_enable(esp_bt_mode_t_ESP_BT_MODE_BTDM);
 
         API_vhci_host_register_callback(&VHCI_HOST_CALLBACK);
     }

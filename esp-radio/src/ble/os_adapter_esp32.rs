@@ -190,11 +190,13 @@ extern "C" fn patch_apply() {
     trace!("patch apply");
 
     unsafe extern "C" {
+        fn config_bt_funcs_reset();
         fn config_ble_funcs_reset();
         fn config_btdm_funcs_reset();
     }
 
     unsafe {
+        config_bt_funcs_reset();
         config_btdm_funcs_reset();
         config_ble_funcs_reset();
     }
@@ -299,17 +301,17 @@ pub(crate) fn create_ble_config() -> esp_bt_controller_config_t {
         hci_uart_baudrate: 921600,
         scan_duplicate_mode: 0,
         scan_duplicate_type: 0,
-        normal_adv_size: 200,
+        normal_adv_size: 20,
         mesh_adv_size: 0,
         send_adv_reserved_size: 1000,
         controller_debug_flag: 0,
-        mode: 0x01, // BLE
+        mode: esp_bt_mode_t_ESP_BT_MODE_BTDM as u8,
         ble_max_conn: 3,
-        bt_max_acl_conn: 0,
-        bt_sco_datapath: 0,
+        bt_max_acl_conn: 2, // Default for dual-mode
+        bt_sco_datapath: 1, // PCM seems to be the default
         auto_latency: false,
-        bt_legacy_auth_vs_evt: false,
-        bt_max_sync_conn: 1,
+        bt_legacy_auth_vs_evt: true,
+        bt_max_sync_conn: 0,
         ble_sca: 1,
         pcm_role: 0,
         pcm_polar: 0,
